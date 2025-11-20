@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voting Age Verification</title>
+
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Poppins, Arial;
+  }
+
+  body {
+    height: 100vh;
+    background: linear-gradient(135deg,#4dafd8,#1a2a6c);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .card {
+    width: 380px;
+    padding: 25px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 15px;
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    text-align: center;
+    color: white;
+    animation: fadeIn 0.7s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  h2 {
+    margin-bottom: 20px;
+    font-size: 26px;
+    font-weight: 600;
+  }
+
+  input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    margin-top: 10px;
+    background: rgba(255,255,255,0.8);
+    font-size: 16px;
+  }
+
+  button {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    margin-top: 15px;
+    background: #00eaff;
+    color: black;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  button:hover {
+    background: #77f4ff;
+    transform: scale(1.03);
+  }
+
+  .eligible {
+    margin-top: 18px;
+    color: #5CFF5C;
+    font-size: 18px;
+    font-weight: bold;
+  }
+
+  .not-eligible {
+    margin-top: 18px;
+    color: #FF5A5A;
+    font-size: 18px;
+    font-weight: bold;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h2>Voting Age Check</h2>
+
+  <label for="dob">Select Your Date of Birth:</label>
+  <input type="date" id="dob" name="dob" title="Enter your date of birth" placeholder="YYYY-MM-DD" aria-label="Date of birth">
+
+  <button onclick="checkAge()">Check Eligibility</button>
+
+  <p id="msg"></p>
+</div>
+
+
+<script>
+function checkAge() {
+  let dob = document.getElementById("dob").value;
+  if (!dob) return alert("Please select your date of birth!");
+
+  let birth = new Date(dob);
+  let today = new Date();
+
+  let age = today.getFullYear() - birth.getFullYear();
+  let m = today.getMonth() - birth.getMonth();
+
+  if (m < 0 || (m === 0 && today.getDate() < birth.getDate())) {
+    age--;
+  }
+
+  let msg = document.getElementById("msg");
+
+  if (age >= 18) {
+    msg.className = "eligible";
+    msg.innerHTML = "✔ Eligible to Vote (Age: " + age + ")";
+  } else {
+    msg.className = "not-eligible";
+    msg.innerHTML = "❌ Not Eligible (Age: " + age + ")";
+  }
+}
+</script>
+
+</body>
+</html>
